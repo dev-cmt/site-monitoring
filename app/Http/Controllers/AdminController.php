@@ -30,6 +30,7 @@ class AdminController extends Controller
             'settings',
             'users',
             'roles',
+            'sites',
         ];
 
         $singlePermissions = [

@@ -59,6 +59,17 @@
                 @endcan
 
 
+                <!-- Site Monitoring -->
+                @can('view sites')
+                <li class="slide">
+                    <a href="{{ route('sites.index') }}" class="side-menu__item {{ Request::is('sites*') ? 'active' : '' }}">
+                        <i class="bx bx-globe side-menu__icon"></i>
+                        <span class="side-menu__label">Site Monitoring</span>
+                    </a>
+                </li>
+                @endcan
+
+
                 <!-- Authentication - Only for admin -->
                 @canany(['view roles', 'view users'])
                 <li class="slide has-sub {{ Request::is('roles*') || Request::is('users*') ? 'active open' : '' }}">

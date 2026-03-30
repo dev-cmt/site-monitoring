@@ -11,6 +11,7 @@ use App\Http\Controllers\PageSeoController;
 use App\Http\Controllers\PricingPlanController;
 use App\Http\Controllers\DeveloperApiController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\SiteController;
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap.index');
 Route::get('/cc', function () {
@@ -64,6 +65,13 @@ Route::middleware('auth')->group(function () {
     // Settings
     Route::get('/settings', [SettingController::class, 'index'])->name('setting.index');
     Route::post('/settings-update', [SettingController::class, 'update'])->name('setting.update');
+
+    // Site Monitoring
+    Route::get('/sites', [SiteController::class, 'index'])->name('sites.index');
+    Route::post('/sites/store', [SiteController::class, 'store'])->name('sites.store');
+    Route::post('/sites/update', [SiteController::class, 'update'])->name('sites.update');
+    Route::post('/sites/toggle-notified', [SiteController::class, 'toggleNotified'])->name('sites.toggle.notified');
+    Route::delete('/sites/{id}', [SiteController::class, 'destroy'])->name('sites.destroy');
 
     // SEO settings
     Route::get('/seo-pages',[PageSeoController::class,'index'])->name('settings.seo.index');
