@@ -58,6 +58,15 @@
                 </li>
                 @endcan
 
+                <!-- Ai Agent -->
+                @can('view aiagent')
+                <li class="slide">
+                    <a href="{{ route('aiagent.settings.index') }}" class="side-menu__item {{ Request::is('aiagent*') ? 'active' : '' }}">
+                        <i class="bx bx-robot side-menu__icon"></i>
+                        <span class="side-menu__label">AI Agent</span>
+                    </a>
+                </li>
+                @endcan
 
                 <!-- Site Monitoring -->
                 @can('view sites')

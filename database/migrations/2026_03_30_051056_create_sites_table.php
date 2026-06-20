@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('url');
             $table->boolean('is_up')->default(true);
+            $table->timestamp('last_down_at')->nullable();
             $table->integer('response_time_ms')->nullable();
             $table->timestamp('last_checked_at')->nullable();
             $table->string('alert_email')->nullable();

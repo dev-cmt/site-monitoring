@@ -11,6 +11,7 @@ class Site extends Model
         'name',
         'url',
         'is_up',
+        'last_down_at',
         'response_time_ms',
         'last_checked_at',
         'alert_email',
@@ -20,6 +21,7 @@ class Site extends Model
     protected $casts = [
         'is_up' => 'boolean',
         'is_down_notified' => 'boolean',
+        'last_down_at' => 'datetime',
         'last_checked_at' => 'datetime',
     ];
 

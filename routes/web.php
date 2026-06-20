@@ -66,6 +66,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/settings', [SettingController::class, 'index'])->name('setting.index');
     Route::post('/settings-update', [SettingController::class, 'update'])->name('setting.update');
 
+    // Ai Agent Settings
+    Route::get('/aiagent-settings', [AiAgentController::class, 'index'])->name('aiagent.settings.index');
+    Route::post('/aiagent-settings-update', [AiAgentController::class, 'update'])->name('aiagent.settings.update');
+
     // Site Monitoring
     Route::get('/sites', [SiteController::class, 'index'])->name('sites.index');
     Route::post('/sites/store', [SiteController::class, 'store'])->name('sites.store');

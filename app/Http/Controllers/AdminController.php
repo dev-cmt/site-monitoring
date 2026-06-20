@@ -23,20 +23,17 @@ class AdminController extends Controller
         // 1️⃣ Define Modules
         // -------------------------------
         $modules = [
-            'pricing plans',
-            'sales',
-            'clients',
-            'seo',
-            'settings',
+            'sites',
             'users',
             'roles',
-            'sites',
         ];
 
         $singlePermissions = [
             'view dashboard',
-            'view package',
             'view developer api',
+            'view seo',
+            'view aiagent',
+            'view settings',
         ];
 
         $allPermissions = [];

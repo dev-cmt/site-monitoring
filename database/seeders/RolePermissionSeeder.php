@@ -29,13 +29,9 @@ class RolePermissionSeeder extends Seeder
         // 2️⃣ Define Modules
         // -------------------------------
         $modules = [
-            'packages',
-            'developer api',
-            'settings',
-            'seo',
+            'sites',
             'users',
             'roles',
-            'dashboard',
         ];
 
         // -------------------------------
@@ -52,7 +48,11 @@ class RolePermissionSeeder extends Seeder
 
         // 🟢 Add extra single permission's
         $extraPermissions = [
-            'view reports'
+            'view dashboard',
+            'view developer api',
+            'view seo',
+            'view aiagent',
+            'view settings',
         ];
         foreach ($extraPermissions as $perm) {
             Permission::firstOrCreate(['name' => $perm]);
